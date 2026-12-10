@@ -4,8 +4,10 @@ import { requireWriter } from "@/lib/auth/guards";
 import { getArticleById, getActiveCategories } from "@/lib/articles/queries";
 import { updateDraftAction } from "@/lib/articles/actions";
 import { SubmissionForm } from "@/components/articles/SubmissionForm";
-import { ArticleStatusBadge } from "@/components/articles/ArticleStatusBadge";
+import { FileUploadForm } from "@/components/articles/FileUploadForm";
 import { DraftActions } from "@/components/articles/DraftActions";
+import { ArticleStatusBadge } from "@/components/articles/ArticleStatusBadge";
+import { Button } from "@/components/ui/Button";
 import type { ArticleStatus } from "@/lib/validation/article";
 
 export const metadata = {
@@ -28,6 +30,7 @@ export default async function EditArticlePage({
   if (!article) notFound();
 
   const boundAction = updateDraftAction.bind(null, article.id);
+  const hasContent = Boolean(article.content_html);
 
   return (
     <div className="max-w-2xl mx-auto">
@@ -45,8 +48,8 @@ export default async function EditArticlePage({
           <ArticleStatusBadge status={article.status as ArticleStatus} />
         </div>
         <p className="text-ink-muted">
-          Update your draft details below. Once your .docx file is uploaded
-          (Phase 6), you can submit for editorial review.
+          Update your details below, then upload your .docx file. Once
+          content is uploaded, you can preview and submit for review.
         </p>
       </div>
 
@@ -63,7 +66,34 @@ export default async function EditArticlePage({
         isEdit
       />
 
-      <div className="mt-12 pt-8 border-t border-border">
+      {/* File upload section */}
+      <div className="mt-10 pt-8 border-t border-border">
+        <FileUploadForm
+          articleId={article.id}
+          existingFileName={
+            article.docx_storage_path
+              ? article.docx_storage_path.split("/").pop() ?? null
+              : null
+          }
+          existingWordCount={article.word_count ?? 0}
+        />
+
+        {hasContent && (
+          <div className="mt-6 flex items-center gap-3">
+            <Link href={`/dashboard/writer/${article.id}/preview`}>
+              <Button variant="secondary" size="md">
+                Preview article →
+              </Button>
+            </Link>
+            <span className="text-xs text-ink-muted">
+              See how readers will see your article
+            </span>
+          </div>
+        )}
+      </div>
+
+      {/* Draft actions (submit, delete) */}
+      <div className="mt-10 pt-8 border-t border-border">
         <DraftActions articleId={article.id} status={article.status} />
       </div>
     </div>
