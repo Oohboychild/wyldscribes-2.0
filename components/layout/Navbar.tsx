@@ -1,6 +1,9 @@
 ﻿import Link from "next/link";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
+import { getCurrentUser } from "@/lib/auth/session";
+import { logoutAction } from "@/lib/auth/actions";
+import { connection } from "next/server";
 
 const navLinks = [
   { href: "/explore", label: "Explore" },
@@ -8,7 +11,12 @@ const navLinks = [
   { href: "/writers", label: "For Writers" },
 ];
 
-export function Navbar() {
+export async function Navbar() {
+  // Force dynamic rendering — the Navbar must read the session on every request.
+  await connection();
+
+  const session = await getCurrentUser();
+
   return (
     <header className="border-b border-border bg-canvas/80 backdrop-blur-sm sticky top-0 z-50">
       <Container>
@@ -33,15 +41,33 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <Link
-              href="/login"
-              className="hidden sm:inline-block text-sm text-ink-muted hover:text-ink transition-colors"
-            >
-              Log in
-            </Link>
-            <Link href="/register">
-              <Button size="sm">Get Started</Button>
-            </Link>
+            {session ? (
+              <>
+                <Link
+                  href="/dashboard"
+                  className="hidden sm:inline-block text-sm text-ink-muted hover:text-ink transition-colors"
+                >
+                  {session.profile.display_name}
+                </Link>
+                <form action={logoutAction}>
+                  <Button size="sm" variant="secondary" type="submit">
+                    Log out
+                  </Button>
+                </form>
+              </>
+            ) : (
+              <>
+                <Link
+                  href="/login"
+                  className="hidden sm:inline-block text-sm text-ink-muted hover:text-ink transition-colors"
+                >
+                  Log in
+                </Link>
+                <Link href="/register">
+                  <Button size="sm">Get Started</Button>
+                </Link>
+              </>
+            )}
           </div>
         </div>
       </Container>
