@@ -27,7 +27,8 @@ export const registerSchema = z
       .regex(/[a-z]/, "Include at least one lowercase letter")
       .regex(/[0-9]/, "Include at least one number"),
     confirmPassword: z.string(),
-    role: z.enum(["reader", "writer"]).default("reader"),
+    // Removed .default() to fix React Hook Form type mismatch
+    role: z.enum(["reader", "writer"]),
   })
   .refine((data) => data.password === data.confirmPassword, {
     message: "Passwords do not match",
