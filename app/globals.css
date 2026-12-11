@@ -83,3 +83,131 @@
     }
   }
 }
+/* ─────────────────────────────────────────────────────────────
+   Article reading typography
+   Applied to extracted .docx content rendered via dangerouslySetInnerHTML.
+   ───────────────────────────────────────────────────────────── */
+.prose-reader {
+  color: var(--color-ink);
+  font-size: 1.125rem;
+  line-height: 1.75;
+}
+
+.prose-reader > * + * {
+  margin-top: 1.25em;
+}
+
+.prose-reader h1,
+.prose-reader h2,
+.prose-reader h3,
+.prose-reader h4 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  margin-top: 2em;
+  margin-bottom: 0.5em;
+}
+
+.prose-reader h1 { font-size: 2.25rem; }
+.prose-reader h2 { font-size: 1.75rem; }
+.prose-reader h3 { font-size: 1.375rem; }
+.prose-reader h4 { font-size: 1.125rem; }
+
+.prose-reader p {
+  margin: 0;
+}
+
+.prose-reader a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  text-decoration-thickness: 1px;
+  transition: color 0.15s;
+}
+
+.prose-reader a:hover {
+  color: var(--color-accent-hover);
+}
+
+.prose-reader strong {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.prose-reader em {
+  font-style: italic;
+}
+
+.prose-reader ul,
+.prose-reader ol {
+  padding-left: 1.5em;
+}
+
+.prose-reader ul { list-style-type: disc; }
+.prose-reader ol { list-style-type: decimal; }
+
+.prose-reader li {
+  margin: 0.5em 0;
+  padding-left: 0.25em;
+}
+
+.prose-reader li > p {
+  margin: 0;
+}
+
+.prose-reader blockquote {
+  border-left: 3px solid var(--color-accent);
+  padding-left: 1.25em;
+  margin: 1.5em 0;
+  color: var(--color-ink-muted);
+  font-style: italic;
+}
+
+.prose-reader hr {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  margin: 2.5em 0;
+}
+
+.prose-reader table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5em 0;
+  font-size: 0.95rem;
+}
+
+.prose-reader th,
+.prose-reader td {
+  border: 1px solid var(--color-border);
+  padding: 0.5em 0.75em;
+  text-align: left;
+}
+
+.prose-reader th {
+  background-color: var(--color-canvas-subtle);
+  font-weight: 600;
+}
+
+.prose-reader code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.9em;
+  background-color: var(--color-canvas-subtle);
+  padding: 0.15em 0.35em;
+  border-radius: 4px;
+}
+
+.prose-reader pre {
+  background-color: var(--color-canvas-subtle);
+  padding: 1em 1.25em;
+  border-radius: var(--radius-md);
+  overflow-x: auto;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.prose-reader pre code {
+  background: none;
+  padding: 0;
+}
