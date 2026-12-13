@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Fraunces, Inter } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/layout/Navbar";
@@ -27,6 +28,16 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"),
 };
 
+// This tells Next.js 16 to allow blocking for dynamic data in the root layout
+export const instant = false;
+
+// Fallback shown while the auth-aware Navbar streams in
+function NavbarFallback() {
+  return (
+    <header className="border-b border-border bg-canvas/80 backdrop-blur-sm sticky top-0 z-50 h-16" />
+  );
+}
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -34,16 +45,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${fraunces.variable} ${inter.variable}`}>
-      {/* 
-        min-h-screen makes the body at least the height of the screen.
-        flex-col allows us to stack children vertically.
-      */}
       <body className="min-h-screen antialiased flex flex-col">
-        <Navbar />
-        {/* 
-          flex-1 tells main to take up all remaining space.
-          This pushes the footer down to the bottom.
-        */}
+        <Suspense fallback={<NavbarFallback />}>
+          <Navbar />
+        </Suspense>
         <main className="flex-1">{children}</main>
         <Footer />
       </body>

@@ -3,7 +3,6 @@ import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { getCurrentUser } from "@/lib/auth/session";
 import { logoutAction } from "@/lib/auth/actions";
-import { connection } from "next/server";
 
 const navLinks = [
   { href: "/explore", label: "Explore" },
@@ -12,9 +11,8 @@ const navLinks = [
 ];
 
 export async function Navbar() {
-  // Force dynamic rendering — the Navbar must read the session on every request.
-  await connection();
-
+  // getCurrentUser() uses cookies(), which Next.js automatically detects as dynamic.
+  // We no longer need connection() here.
   const session = await getCurrentUser();
 
   return (
