@@ -8,6 +8,9 @@ export const metadata = {
   title: "Admin dashboard",
 };
 
+// Force dynamic rendering — this page reads the session and DB on every request.
+export const instant = false;
+
 export default async function AdminDashboardPage() {
   await requireAdmin();
   const [stats, queue] = await Promise.all([
