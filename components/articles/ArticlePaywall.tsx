@@ -1,12 +1,17 @@
 ﻿import Link from "next/link";
-import { Button } from "@/components/ui/Button";
+import { PurchaseButton } from "@/components/payments/PurchaseButton";
 
 interface ArticlePaywallProps {
+  articleId: string;
   priceKes: number;
   isLoggedIn: boolean;
 }
 
-export function ArticlePaywall({ priceKes, isLoggedIn }: ArticlePaywallProps) {
+export function ArticlePaywall({
+  articleId,
+  priceKes,
+  isLoggedIn,
+}: ArticlePaywallProps) {
   return (
     <div className="relative mt-8">
       <div className="absolute -top-32 left-0 right-0 h-32 bg-gradient-to-b from-transparent to-canvas pointer-events-none" />
@@ -24,13 +29,13 @@ export function ArticlePaywall({ priceKes, isLoggedIn }: ArticlePaywallProps) {
         </p>
 
         {isLoggedIn ? (
-          <Button size="lg" disabled>
-            Purchase (available in Phase 9)
-          </Button>
+          <PurchaseButton articleId={articleId} priceKes={priceKes} />
         ) : (
           <div className="space-y-3">
             <Link href="/login">
-              <Button size="lg">Sign in to purchase</Button>
+              <button className="inline-flex items-center justify-center h-12 px-6 text-base font-medium rounded-[var(--radius-md)] bg-accent text-white hover:bg-accent-hover transition-colors">
+                Sign in to purchase
+              </button>
             </Link>
             <p className="text-xs text-ink-subtle">
               New here?{" "}

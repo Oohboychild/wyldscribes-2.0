@@ -101,6 +101,7 @@ export default async function ArticlePage({
             )}
             {article.is_locked && (
               <ArticlePaywall
+                articleId={article.id}
                 priceKes={article.price_kes}
                 isLoggedIn={isLoggedIn}
               />
