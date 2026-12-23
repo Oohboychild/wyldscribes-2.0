@@ -10,6 +10,8 @@ export const metadata = {
     "Discover stories about mental health, emotional well-being, and the human experience.",
 };
 
+export const instant = false;
+
 export default async function ExplorePage({
   searchParams,
 }: {
@@ -31,7 +33,6 @@ export default async function ExplorePage({
   return (
     <section className="py-12 md:py-16">
       <Container>
-        {/* Header */}
         <div className="mb-10">
           <h1 className="font-display text-4xl md:text-5xl font-medium text-ink mb-3">
             {activeCategory ? activeCategory.name : "Explore articles"}
@@ -44,12 +45,10 @@ export default async function ExplorePage({
           </p>
         </div>
 
-        {/* Search */}
         <div className="mb-8 max-w-2xl">
           <SearchBar />
         </div>
 
-        {/* Category filter */}
         <div className="mb-10 flex flex-wrap gap-2">
           <CategoryPill
             category={{ name: "All", slug: "" }}
@@ -64,7 +63,6 @@ export default async function ExplorePage({
           ))}
         </div>
 
-        {/* Results */}
         {articles.length === 0 ? (
           <div className="text-center py-20">
             <h2 className="font-display text-2xl font-medium text-ink mb-3">

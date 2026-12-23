@@ -3,6 +3,8 @@ import { Container } from "@/components/ui/Container";
 import { getAuthorProfile } from "@/lib/articles/public-queries";
 import { ArticlePreviewCard } from "@/components/articles/ArticlePreviewCard";
 
+export const instant = false;
+
 export async function generateMetadata({
   params,
 }: {
@@ -36,7 +38,6 @@ export default async function AuthorPage({
   return (
     <section className="py-12 md:py-16">
       <Container>
-        {/* Author header */}
         <div className="max-w-3xl mx-auto mb-12 pb-10 border-b border-border">
           <div className="flex items-start gap-6">
             {profile.avatar_url && (
@@ -63,7 +64,6 @@ export default async function AuthorPage({
           </div>
         </div>
 
-        {/* Articles */}
         <div>
           <h2 className="font-display text-2xl font-medium text-ink mb-6">
             Published articles

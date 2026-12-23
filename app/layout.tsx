@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"),
 };
 
-// This tells Next.js 16 to allow blocking for dynamic data in the root layout
+// Tell Next.js: this layout reads the session on every request. Allow blocking.
 export const instant = false;
 
 // Fallback shown while the auth-aware Navbar streams in

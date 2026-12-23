@@ -3,6 +3,8 @@ import { Container } from "@/components/ui/Container";
 import { getPublishedArticles, getPublicCategories } from "@/lib/articles/public-queries";
 import { ArticlePreviewCard } from "@/components/articles/ArticlePreviewCard";
 
+export const instant = false;
+
 export default async function CategoryPage({
   params,
 }: {

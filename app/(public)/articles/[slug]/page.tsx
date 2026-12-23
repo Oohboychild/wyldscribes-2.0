@@ -6,6 +6,8 @@ import { createClient } from "@/lib/supabase/server";
 import { ArticleMeta } from "@/components/articles/ArticleMeta";
 import { ArticlePaywall } from "@/components/articles/ArticlePaywall";
 
+export const instant = false;
+
 export async function generateMetadata({
   params,
 }: {

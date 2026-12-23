@@ -1,4 +1,5 @@
 ﻿import Link from "next/link";
+import { connection } from "next/server";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { getCurrentUser } from "@/lib/auth/session";
@@ -11,8 +12,11 @@ const navLinks = [
 ];
 
 export async function Navbar() {
-  // getCurrentUser() uses cookies(), which Next.js automatically detects as dynamic.
-  // We no longer need connection() here.
+  // Force request-time rendering before the session read.
+  // getCurrentUser() calls Supabase which internally reads Date.now().
+  // Without connection(), Next.js tries to prerender this and aborts.
+  await connection();
+
   const session = await getCurrentUser();
 
   return (

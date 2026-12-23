@@ -9,6 +9,8 @@ export const metadata = {
     "Explore WyldScribes articles by topic — anxiety, depression, relationships, trauma, and more.",
 };
 
+export const instant = false;
+
 export default async function CategoriesPage() {
   const categories = await getPublicCategories();
 
